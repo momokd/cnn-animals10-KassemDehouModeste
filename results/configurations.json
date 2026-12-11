@@ -1,0 +1,174 @@
+[
+  {
+    "key": "A1",
+    "family": "CNN",
+    "optimizer": "SGD",
+    "initial_lr": 0.03,
+    "max_epochs": 8,
+    "class_to_idx": {
+      "cane": 0,
+      "cavallo": 1,
+      "elefante": 2,
+      "farfalla": 3,
+      "gallina": 4,
+      "gatto": 5,
+      "mucca": 6,
+      "pecora": 7,
+      "ragno": 8,
+      "scoiattolo": 9
+    },
+    "image_size": 224,
+    "batch_size": 32,
+    "seed": 42,
+    "weights": null,
+    "split_sha256": "f29e18ba161be12f65e8bee67fe4fb7f9105b60fa208aded35ebd306b67d7360",
+    "trainable": 53794,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "resize_eval": 256,
+    "augmentation": "crop[0.8,1], hflip, affine±8°",
+    "mode": "final",
+    "device": "Tesla T4",
+    "scheduler": "ReduceLROnPlateau(factor=.5, patience=1)",
+    "best_epoch": 8,
+    "val_f1_macro": 0.3819441381441433,
+    "seconds": 1397.199917892
+  },
+  {
+    "key": "A2",
+    "family": "CNN",
+    "optimizer": "Adam",
+    "initial_lr": 0.001,
+    "max_epochs": 8,
+    "class_to_idx": {
+      "cane": 0,
+      "cavallo": 1,
+      "elefante": 2,
+      "farfalla": 3,
+      "gallina": 4,
+      "gatto": 5,
+      "mucca": 6,
+      "pecora": 7,
+      "ragno": 8,
+      "scoiattolo": 9
+    },
+    "image_size": 224,
+    "batch_size": 32,
+    "seed": 42,
+    "weights": null,
+    "split_sha256": "f29e18ba161be12f65e8bee67fe4fb7f9105b60fa208aded35ebd306b67d7360",
+    "trainable": 53794,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "resize_eval": 256,
+    "augmentation": "crop[0.8,1], hflip, affine±8°",
+    "mode": "final",
+    "device": "Tesla T4",
+    "scheduler": "ReduceLROnPlateau(factor=.5, patience=1)",
+    "best_epoch": 7,
+    "val_f1_macro": 0.40887738843592264,
+    "seconds": 1279.646045683
+  },
+  {
+    "key": "B1",
+    "family": "ResNet18",
+    "optimizer": "SGD",
+    "initial_lr": 0.03,
+    "max_epochs": 8,
+    "class_to_idx": {
+      "cane": 0,
+      "cavallo": 1,
+      "elefante": 2,
+      "farfalla": 3,
+      "gallina": 4,
+      "gatto": 5,
+      "mucca": 6,
+      "pecora": 7,
+      "ragno": 8,
+      "scoiattolo": 9
+    },
+    "image_size": 224,
+    "batch_size": 32,
+    "seed": 42,
+    "weights": "IMAGENET1K_V1",
+    "split_sha256": "f29e18ba161be12f65e8bee67fe4fb7f9105b60fa208aded35ebd306b67d7360",
+    "trainable": 5130,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "resize_eval": 256,
+    "augmentation": "crop[0.8,1], hflip, affine±8°",
+    "mode": "final",
+    "device": "Tesla T4",
+    "scheduler": "ReduceLROnPlateau(factor=.5, patience=1)",
+    "best_epoch": 7,
+    "val_f1_macro": 0.9508948498911325,
+    "seconds": 1169.2877718370005
+  },
+  {
+    "key": "B2",
+    "family": "ResNet18",
+    "optimizer": "Adam",
+    "initial_lr": 0.001,
+    "max_epochs": 8,
+    "class_to_idx": {
+      "cane": 0,
+      "cavallo": 1,
+      "elefante": 2,
+      "farfalla": 3,
+      "gallina": 4,
+      "gatto": 5,
+      "mucca": 6,
+      "pecora": 7,
+      "ragno": 8,
+      "scoiattolo": 9
+    },
+    "image_size": 224,
+    "batch_size": 32,
+    "seed": 42,
+    "weights": "IMAGENET1K_V1",
+    "split_sha256": "f29e18ba161be12f65e8bee67fe4fb7f9105b60fa208aded35ebd306b67d7360",
+    "trainable": 5130,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "resize_eval": 256,
+    "augmentation": "crop[0.8,1], hflip, affine±8°",
+    "mode": "final",
+    "device": "Tesla T4",
+    "scheduler": "ReduceLROnPlateau(factor=.5, patience=1)",
+    "best_epoch": 8,
+    "val_f1_macro": 0.9569282890231869,
+    "seconds": 1160.7731911539995
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "python": "3.13.18",
+  "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "sklearn": "1.6.1",
+  "Pillow": "13.0.0",
+  "device": "Tesla T4",
+  "cuda": "13.0",
+  "mode": "final",
+  "dataset_id": "alessiocorrado99/animals10",
+  "dataset_path": "/kaggle/input/animals10/raw-img",
+  "dataset_reported_version": "Kaggle, version 2 demandée (chemin sans numéro)",
+  "n_images": 26179,
+  "split_sha256": "f29e18ba161be12f65e8bee67fe4fb7f9105b60fa208aded35ebd306b67d7360",
+  "seed": 42,
+  "splits": {
+    "train": 18325,
+    "val": 3927,
+    "test": 3927
+  },
+  "exclusions": []
+}
