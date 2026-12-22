@@ -1,6 +1,6 @@
 image,vrai,prediction,score_softmax,commentaire
-pecora/OIP-4B3CtGsyliAC9gKKEeAlMQHaFd.jpeg,Mouton,Poule,0.9815191030502319,Confusion Mouton → Poule observée 34 fois sur le test. B2 prédit Mouton sur cette même image.
-pecora/ea37b5092ff6013ed1584d05fb1d4e9fe777ead218ac104497f5c978a6ebb3bf_640.jpg,Mouton,Araignée,0.9607269763946533,Confusion Mouton → Araignée observée 24 fois sur le test. B2 prédit Mouton sur cette même image.
-gatto/972.jpeg,Chat,Araignée,0.9544708132743835,Confusion Chat → Araignée observée 48 fois sur le test. B2 prédit Chat sur cette même image.
-ragno/eb32b20e2cfd023ed1584d05fb1d4e9fe777ead218ac104497f5c97ca5ecb3b9_640.jpg,Araignée,Papillon,0.9515373706817627,Confusion Araignée → Papillon observée 8 fois sur le test. B2 prédit Araignée sur cette même image.
-farfalla/OIP-9yM2VXaq5LgoBElWGH7fMgHaGK.jpeg,Papillon,Araignée,0.9208179116249084,Confusion Papillon → Araignée observée 134 fois sur le test. B2 prédit Papillon sur cette même image.
+gallina/OIP-lmC0Ua8T8Diw5oUGwdxhnAHaGT.jpeg,Poule,Papillon,0.9872960448265076,Confusion Poule → Papillon observée 30 fois sur le test. B2 prédit Poule sur cette même image.
+cavallo/OIP-q9dp2DVZybzog2hTNazPGQHaFS.jpeg,Cheval,Papillon,0.9861922860145569,Confusion Cheval → Papillon observée 10 fois sur le test. B2 prédit Cheval sur cette même image.
+pecora/OIP-4B3CtGsyliAC9gKKEeAlMQHaFd.jpeg,Mouton,Poule,0.9804056882858276,Confusion Mouton → Poule observée 44 fois sur le test. B2 prédit Mouton sur cette même image.
+pecora/ea37b5092ff6013ed1584d05fb1d4e9fe777ead218ac104497f5c978a6ebb3bf_640.jpg,Mouton,Araignée,0.9703940153121948,Confusion Mouton → Araignée observée 30 fois sur le test. B2 prédit Mouton sur cette même image.
+ragno/OIP-W85a_r5Ia7zmC1aMJ0I-_QAAAA.jpeg,Araignée,Papillon,0.9602378606796265,Confusion Araignée → Papillon observée 61 fois sur le test. B2 prédit Araignée sur cette même image.

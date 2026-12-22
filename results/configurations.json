@@ -38,9 +38,9 @@
     "mode": "final",
     "device": "Tesla T4",
     "scheduler": "ReduceLROnPlateau(factor=.5, patience=1)",
-    "best_epoch": 8,
-    "val_f1_macro": 0.3819441381441433,
-    "seconds": 1397.199917892
+    "best_epoch": 7,
+    "val_f1_macro": 0.4047174078555022,
+    "seconds": 1376.4852341650003
   },
   {
     "key": "A2",
@@ -81,9 +81,9 @@
     "mode": "final",
     "device": "Tesla T4",
     "scheduler": "ReduceLROnPlateau(factor=.5, patience=1)",
-    "best_epoch": 7,
-    "val_f1_macro": 0.40887738843592264,
-    "seconds": 1279.646045683
+    "best_epoch": 8,
+    "val_f1_macro": 0.42640056157913986,
+    "seconds": 1361.0762770109995
   },
   {
     "key": "B1",
@@ -125,8 +125,8 @@
     "device": "Tesla T4",
     "scheduler": "ReduceLROnPlateau(factor=.5, patience=1)",
     "best_epoch": 7,
-    "val_f1_macro": 0.9508948498911325,
-    "seconds": 1169.2877718370005
+    "val_f1_macro": 0.9512164491786301,
+    "seconds": 1243.0724842640002
   },
   {
     "key": "B2",
@@ -169,6 +169,6 @@
     "scheduler": "ReduceLROnPlateau(factor=.5, patience=1)",
     "best_epoch": 8,
     "val_f1_macro": 0.9569282890231869,
-    "seconds": 1160.7731911539995
+    "seconds": 1230.9199322409995
   }
 ]

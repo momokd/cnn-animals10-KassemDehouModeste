@@ -1,6 +1,6 @@
 image,vrai,prediction,score_softmax,commentaire
-mucca/OIP-G725phaTAmA_QdNdnqIWTwHaE8.jpeg,Vache,Cheval,0.9999634027481079,Confusion Vache → Cheval observée 19 fois sur le test. A2 prédit Chien sur cette même image.
-scoiattolo/OIP-uw1eVwUgXCHiBkVA5yU-wwHaFj.jpeg,Écureuil,Chien,0.999126136302948,Confusion Écureuil → Chien observée 10 fois sur le test. A2 prédit Chien sur cette même image.
-mucca/OIP-Clk22EfdRb623jSiUv3E6wHaEc.jpeg,Vache,Poule,0.999031662940979,Confusion Vache → Poule observée 1 fois sur le test. A2 prédit Mouton sur cette même image.
-farfalla/OIP-sv0Fa6e8tfGEbdouczQq_gHaFg.jpeg,Papillon,Araignée,0.9921522736549377,Confusion Papillon → Araignée observée 6 fois sur le test. A2 prédit Chien sur cette même image.
-gallina/OIP-aldRQ1brcSE9tb6EdxTqqgEgDY.jpeg,Poule,Chien,0.9904865622520447,Confusion Poule → Chien observée 8 fois sur le test. A2 prédit Chien sur cette même image.
+mucca/OIP-G725phaTAmA_QdNdnqIWTwHaE8.jpeg,Vache,Cheval,0.9999634027481079,Confusion Vache → Cheval observée 19 fois sur le test. A2 prédit Vache sur cette même image.
+scoiattolo/OIP-uw1eVwUgXCHiBkVA5yU-wwHaFj.jpeg,Écureuil,Chien,0.999125063419342,Confusion Écureuil → Chien observée 10 fois sur le test. A2 prédit Chien sur cette même image.
+mucca/OIP-Clk22EfdRb623jSiUv3E6wHaEc.jpeg,Vache,Poule,0.9990357160568237,Confusion Vache → Poule observée 1 fois sur le test. A2 prédit Poule sur cette même image.
+farfalla/OIP-sv0Fa6e8tfGEbdouczQq_gHaFg.jpeg,Papillon,Araignée,0.9921370148658752,Confusion Papillon → Araignée observée 6 fois sur le test. A2 prédit Araignée sur cette même image.
+gallina/OIP-aldRQ1brcSE9tb6EdxTqqgEgDY.jpeg,Poule,Chien,0.9904600381851196,Confusion Poule → Chien observée 8 fois sur le test. A2 prédit Poule sur cette même image.
