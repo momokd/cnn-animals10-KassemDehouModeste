@@ -26,24 +26,32 @@ Tesla T4 ; Python 3.13.18, PyTorch 2.14.1+cu130, Torchvision 0.29.1+cu130 et sci
 
 | Essai | Famille | Optimiseur | LR départ | Param. entraînables | Meilleure époque | F1 val | Durée (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A1 | CNN | SGD | 0.0300 | 53794 | 8 | 0.3819 | 1397.1999 |
-| A2 | CNN | Adam | 0.0010 | 53794 | 7 | 0.4089 | 1279.6460 |
-| B1 | ResNet18 | SGD | 0.0300 | 5130 | 7 | 0.9509 | 1169.2878 |
-| B2 | ResNet18 | Adam | 0.0010 | 5130 | 8 | 0.9569 | 1160.7732 |
+| A1 | CNN | SGD | 0.0300 | 53794 | 7 | 0.4047 | 1376.4852 |
+| A2 | CNN | Adam | 0.0010 | 53794 | 8 | 0.4264 | 1361.0763 |
+| B1 | ResNet18 | SGD | 0.0300 | 5130 | 7 | 0.9512 | 1243.0725 |
+| B2 | ResNet18 | Adam | 0.0010 | 5130 | 8 | 0.9569 | 1230.9199 |
 
 ## Deux modèles retenus · test final
 
 | Essai | Loss | Accuracy | Préc. macro | Rappel macro | F1 macro |
 | --- | --- | --- | --- | --- | --- |
-| A2 | 1.4760 | 0.4882 | 0.5403 | 0.4147 | 0.4212 |
-| B2 | 0.1254 | 0.9605 | 0.9613 | 0.9515 | 0.9561 |
+| A2 | 1.4609 | 0.4991 | 0.5216 | 0.4424 | 0.4282 |
+| B2 | 0.1254 | 0.9603 | 0.9612 | 0.9512 | 0.9559 |
 
-## Analyse
+## Analyse des résultats
 
-Le transfert converge beaucoup plus tôt dans cette campagne : B2 obtient déjà **0,9469** de F1 macro de validation après une époque et atteint **0,9569** à la huitième. A2 passe de **0,2066** à un pic de **0,4089** à l’époque 7. Entre les époques 7 et 8, sa loss train continue à baisser (1,5377 → 1,5063) tandis que la loss validation remonte (1,4853 → 1,5239) et que le F1 validation recule (0,4089 → 0,3877). C’est un signe local de divergence, pas un diagnostic général : la courbe validation est irrégulière et les scores train sont mesurés sur des lots augmentés. Adam obtient le meilleur checkpoint dans les deux familles, avec +2,69 points de F1 de validation pour le CNN et +0,60 point pour ResNet-18. Les taux initiaux et leur évolution diffèrent, donc ce résultat compare les configurations testées, pas l’optimiseur isolé.
+**A2 (CNN + Adam)** : meilleur F1 macro de validation 0.4264 à l’époque 8/8. À cette époque, F1 train–validation = -0.0327 (train augmenté). Le F1 de test vaut 0.4282 (écart test–validation +0.0018). Classe au F1 le plus faible sur ce test : Chat (0.0956).
 
-Sur les **3 927 mêmes photos de test**, B2 obtient **0,9561** de F1 macro contre **0,4212** pour A2 (+53,49 points). L’écart test moins validation est de +1,24 point pour A2 et −0,08 point pour B2. La vache est la classe au F1 le plus faible dans les deux cas : **0,0808** pour A2 et **0,9068** pour B2. Pour les **280 images étiquetées « vache »**, le rappel correspond à **12/280** pour A2 et **248/280** pour B2. La matrice montre aussi **134** papillons classés araignée par A2, contre **6** par B2. Les fichiers `results/*_erreurs.csv` documentent cinq erreurs par modèle et ce que prédit l’autre modèle sur ces mêmes images. Le score softmax est un indice de confiance du modèle, pas une probabilité calibrée. La relecture des dix fichiers source est documentée dans `results/observations_visuelles.csv` : une image du dossier « vache » montre un cheval que B2 classe « cheval ». Trois autres exemples de B2 présentent aussi des étiquettes probablement incohérentes ou incertaines. Ces cas, sélectionnés parmi les erreurs, ne permettent pas d’estimer un taux de mauvais étiquetage. Les résultats n’ont pas été recalculés ni les exemples écartés.
+**B2 (ResNet18 + Adam)** : meilleur F1 macro de validation 0.9569 à l’époque 8/8. À cette époque, F1 train–validation = -0.0129 (train augmenté). Le F1 de test vaut 0.9559 (écart test–validation -0.0010). Classe au F1 le plus faible sur ce test : Vache (0.9068).
 
-Sur cette Tesla T4, A2 a pris **21 min 20 s** et B2 **19 min 21 s** (train et validation, sans les sauvegardes). B2 est donc à la fois plus performant et légèrement plus rapide dans cette exécution ; le coût du préentraînement ImageNet n’est pas compté. Une seule graine et un découpage par fichier limitent la portée de la comparaison. Les améliorations prioritaires seraient de rechercher les quasi-doublons avant le split, répéter avec plusieurs graines, puis tester un dégel partiel de ResNet-18 sur la validation sans réutiliser le test pour les réglages.
+**Compromis.** B2 a le meilleur F1 macro sur ce test précis. Pour les deux essais retenus, les durées mesurées sont 1361 s (A2) et 1231 s (B2); elles comprennent train et validation, hors sauvegarde. Une différence de F1 ou de vitesse ici ne garantit pas le même résultat sur un autre split. Un écart train–validation positif est à lire avec les courbes, pas comme preuve isolée de surapprentissage.
 
-Pour repérer les fichiers : `artifacts/split.csv` décrit **18 325** images d’entraînement, **3 927** de validation et **3 927** de test. Les courbes, les matrices de confusion et les métriques figurent dans `results/`. Le notebook du dépôt est sans sorties d’images ; il les régénère à l’exécution.
+Les historiques permettent de comparer la vitesse de convergence ; les CSV d’erreurs donnent cinq cas par modèle si au moins cinq erreurs existent. Le score softmax affiché est un score du modèle, pas une probabilité calibrée. Examiner les photos dans Colab avant de proposer une explication visuelle.
+
+## Analyse complémentaire — exécution du 22 décembre 2026
+
+B2 atteint 0,9469 de F1 de validation dès la première époque ; A2 commence à 0,1938 et atteint 0,4264 à la huitième. Adam donne les meilleurs résultats des deux familles dans les configurations testées, mais les taux d’apprentissage ne sont pas identiques.
+
+Sur les mêmes 3 927 images de test, A2 reconnaît 68 vaches sur 280, contre 248 pour B2. A2 classe 46 papillons comme des araignées, contre 6 pour B2. La classe Chat est la plus difficile pour A2 (F1 0,0956) ; B2 identifie 242 chats sur 250, contre 13 pour A2. L’examen des images d’erreurs de B2 révèle un cheval étiqueté « vache » : la prédiction « cheval » paraît cohérente avec la photo. Les scores restent ceux du test original ; ces exemples ne suffisent pas pour estimer un taux de mauvais étiquetage.
+
+Les durées des deux essais retenus sont d’environ 22 min 41 s et 20 min 31 s, respectivement ; elles n’incluent pas le préentraînement ImageNet. Les graphiques et tableaux sont ceux de la nouvelle exécution. Le notebook du dépôt conserve le code pour la reproduction.
